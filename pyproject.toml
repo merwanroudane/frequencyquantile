@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frequencyquantile"
+version = "1.0.0"
+description = "Multi-Frequency Quantile Regression, Quantile Autoregression & Uncertain QAR — a unified Python toolkit for frequency-quantile econometrics."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Dr Merwan Roudane", email = "merwanroudane920@gmail.com"},
+]
+keywords = [
+    "quantile-regression", "quantile-autoregression", "QAR",
+    "EEMD", "multi-frequency", "Granger-causality",
+    "QCOR", "QPCOR", "MFQR", "MFQGC",
+    "uncertain-time-series", "econometrics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "statsmodels>=0.14",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "tabulate>=0.9",
+    "EMD-signal>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/merwanroudane/frequencyquantile"
+Repository = "https://github.com/merwanroudane/frequencyquantile"
+Issues = "https://github.com/merwanroudane/frequencyquantile/issues"
+
+[tool.setuptools.packages.find]
+include = ["frequencyquantile*"]
