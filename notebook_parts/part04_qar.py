@@ -126,6 +126,10 @@ for m in qar_models.values():
     all_lags.update(m.lags)
 all_lags = sorted(all_lags)
 
+# If no lags were selected by backward elimination, plot the intercept instead
+if len(all_lags) == 0:
+    all_lags = [0]
+
 lag_colors = plt.cm.Set2(np.linspace(0, 1, max(len(all_lags), 1)))
 taus_plot = sorted(qar_models.keys())
 
@@ -134,13 +138,18 @@ for i, lag in enumerate(all_lags):
     coefs_se = []
     for tau in taus_plot:
         m = qar_models[tau]
-        coefs.append(m.coefficients.get(lag, 0.0))
-        coefs_se.append(m.se.get(lag, 0.0))
+        if lag == 0:
+            coefs.append(m.intercept)
+            coefs_se.append(m.se.get(0, 0.0))
+        else:
+            coefs.append(m.coefficients.get(lag, 0.0))
+            coefs_se.append(m.se.get(lag, 0.0))
     coefs = np.array(coefs)
     coefs_se = np.array(coefs_se)
 
+    label_str = 'Intercept φ₀(τ)' if lag == 0 else f'φ(y$_{{t-{lag}}}$)'
     ax.plot(taus_plot, coefs, 'o-', color=lag_colors[i], linewidth=2.2,
-            markersize=6, label=f'φ(y$_{{t-{lag}}}$)', zorder=3)
+            markersize=6, label=label_str, zorder=3)
     ax.fill_between(taus_plot, coefs - 1.96*coefs_se, coefs + 1.96*coefs_se,
                     alpha=0.1, color=lag_colors[i])
 
