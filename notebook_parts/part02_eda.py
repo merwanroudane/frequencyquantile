@@ -9,47 +9,60 @@ def styled_table(df, title="", caption="", highlight_cols=None):
     """Render a DataFrame as a publication-quality HTML table."""
     css = """
     <style>
+    .table-container {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        padding: 15px;
+        margin: 15px 0;
+        overflow: hidden;
+    }
     .journal-table {
-        font-family: 'Times New Roman', Georgia, serif;
+        font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
         border-collapse: collapse; width: 100%;
-        margin: 8px 0 6px 0; font-size: 12.5px;
-        box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        font-size: 13px;
+        background: #ffffff;
     }
     .journal-table caption {
-        caption-side: top; font-weight: bold; font-size: 13px;
-        text-align: left; padding: 8px 10px; color: #1a365d;
-        border-bottom: 2.5px solid #1a365d;
-        letter-spacing: 0.3px;
-    }
-    .journal-table thead th {
-        background: #f7fafc; color: #1a365d;
-        padding: 8px 12px; text-align: center;
-        border-bottom: 1.5px solid #1a365d;
-        font-weight: 700; font-size: 11.5px;
+        caption-side: top; font-weight: 800; font-size: 15px;
+        text-align: left; padding: 10px 15px;
+        color: #1a365d;
+        background: linear-gradient(90deg, #f0f7ff 0%, #ffffff 100%);
+        border-radius: 8px 8px 0 0;
+        border-bottom: 3px solid #3182ce;
         letter-spacing: 0.2px;
     }
-    .journal-table tbody td {
-        padding: 6px 12px; text-align: center;
-        border-bottom: 0.5px solid #e2e8f0;
-        color: #2d3748;
+    .journal-table thead th {
+        background: #f7fafc; color: #2b6cb0;
+        padding: 12px 15px; text-align: center;
+        border-bottom: 2px solid #e2e8f0;
+        font-weight: 700; font-size: 12px;
+        text-transform: uppercase; letter-spacing: 0.5px;
     }
-    .journal-table tbody tr:hover {
-        background: #edf2f7;
+    .journal-table tbody td {
+        padding: 10px 15px; text-align: center;
+        border-bottom: 1px solid #edf2f7;
+        color: #2d3748; transition: all 0.2s ease;
+    }
+    .journal-table tbody tr:hover td {
+        background: #ebf8ff; color: #1a365d;
+        transform: scale(1.01);
     }
     .journal-table tbody tr:last-child td {
-        border-bottom: 2px solid #1a365d;
+        border-bottom: 2px solid #3182ce;
     }
     .journal-table tfoot td {
-        font-size: 10.5px; color: #718096;
-        padding: 6px 10px; font-style: italic;
-        border-top: none;
+        font-size: 11px; color: #718096;
+        padding: 10px 15px; font-style: italic;
+        background: #fdfdfd;
+        border-radius: 0 0 8px 8px;
     }
-    .sig3 { color: #C53030; font-weight: bold; }
-    .sig2 { color: #B7791F; font-weight: bold; }
-    .sig1 { color: #2C7A7B; }
+    .sig3 { color: #e53e3e; font-weight: 800; }
+    .sig2 { color: #dd6b20; font-weight: 700; }
+    .sig1 { color: #319795; font-weight: 600; }
     </style>
     """
-    html = css + f'<table class="journal-table"><caption>{title}</caption>'
+    html = css + f'<div class="table-container"><table class="journal-table"><caption>{title}</caption>'
     html += '<thead><tr>' + ''.join(f'<th>{c}</th>' for c in df.columns) + '</tr></thead>'
     html += '<tbody>'
     for _, row in df.iterrows():
@@ -66,7 +79,7 @@ def styled_table(df, title="", caption="", highlight_cols=None):
     html += '</tbody>'
     if caption:
         html += f'<tfoot><tr><td colspan="{len(df.columns)}">{caption}</td></tr></tfoot>'
-    html += '</table>'
+    html += '</table></div>'
     return html
 
 # %%
