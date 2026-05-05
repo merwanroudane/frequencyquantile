@@ -85,24 +85,11 @@ def qpacf(y: np.ndarray, tau: float, max_lag: int = 15,
         # φ̂_{kk,τ}
         phi_hat = np.mean(psi * Y_tk) / np.sqrt((tau - tau ** 2) * sigma2_xz)
 
-        # Asymptotic SE via density estimation
-        try:
-            f_hat = estimate_density_at_zero(Y_t, Zstar, tau,
-                                            bandwidth_scale=bandwidth_scale)
-            # Simplified variance from Theorem 3
-            A0 = np.mean(np.outer(Y_tk, np.ones(Zstar.shape[1])) * Zstar, axis=0)
-            Omega30 = Zstar.T @ Zstar / T
-            Omega31 = (Zstar.T * f_hat) @ Zstar / T
-            Omega31_inv = np.linalg.pinv(Omega31)
-
-            delta = Y_tk - A0 @ Omega31_inv @ Zstar.T @ np.diag(f_hat) @ np.ones(T) / T
-            Omega32 = np.mean(Y_t ** 2) - 2 * A0 @ Omega31_inv @ A0 + \
-                      A0 @ Omega31_inv @ Omega30 @ Omega31_inv @ A0
-            Omega32 = max(Omega32, 1e-10)
-            var_phi = (tau * (1 - tau)) * Omega32 / ((tau - tau ** 2) * sigma2_xz)
-            se = np.sqrt(max(var_phi, 0) / T)
-        except Exception:
-            se = 1.0 / np.sqrt(T)
+        # Asymptotic SE under H_0: φ_{kk,τ} = 0
+        # Under the null, √T * φ̂_{kk,τ} → N(0, 1), so SE = 1/√T
+        # This is the standard result analogous to classical PACF
+        # (Koenker & Xiao 2006, Li, Li & Tsai 2015 Theorem 3)
+        se = 1.0 / np.sqrt(T)
 
         results["lag"].append(k)
         results["qpacf"].append(phi_hat)
@@ -230,14 +217,17 @@ class QARModel:
         if lags is None:
             lags = list(range(1, max_lag + 1))
         self.lags = sorted(lags)
-        p = max(self.lags)
+        p = max(self.lags) if len(self.lags) > 0 else 0
         n = len(y) - p
         self.n_obs = n
 
         # Design matrix
         Y = y[p:]
-        X_cols = [y[p - lag:len(y) - lag] for lag in self.lags]
-        Xstar = add_intercept(np.column_stack(X_cols))
+        if len(self.lags) > 0:
+            X_cols = [y[p - lag:len(y) - lag] for lag in self.lags]
+            Xstar = add_intercept(np.column_stack(X_cols))
+        else:
+            Xstar = np.ones((n, 1))
 
         beta, res = quantile_regression(Y, Xstar, self.tau)
         self.intercept = beta[0]
@@ -333,9 +323,7 @@ def three_stage_procedure(y: np.ndarray, tau: float,
             print(f"[Stage 1] No significant QPACF lags at tau={tau:.2f}. "
                   "Fitting intercept-only model.")
         model = QARModel(tau=tau)
-        model.intercept = np.quantile(y, tau)
-        model.residuals = y - model.intercept
-        model.n_obs = len(y)
+        model.fit(y, lags=[])  # fit properly to compute SE via sandwich
         return model
 
     max_sig_lag = max(significant)
@@ -376,9 +364,7 @@ def three_stage_procedure(y: np.ndarray, tau: float,
         model.fit(y, lags=current_lags)
     else:
         model = QARModel(tau=tau)
-        model.intercept = np.quantile(y, tau)
-        model.residuals = y - model.intercept
-        model.n_obs = len(y)
+        model.fit(y, lags=[])
 
     # Diagnostic
     if model.residuals is not None:

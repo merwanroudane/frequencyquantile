@@ -6,7 +6,7 @@
 # <b>Dr Merwan Roudane</b><br>
 # <span style="font-size: 13px; color: rgba(255,255,255,0.8);">merwanroudane920@gmail.com &nbsp;|&nbsp; GitHub: merwanroudane/frequencyquantile</span></p>
 # <p style="color: rgba(255,255,255,0.75); font-family: 'Georgia', serif; font-size: 13px; margin: 12px 0 0 0;">
-# <b>Library:</b> <code style="background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 4px; color: white;">frequencyquantile v1.0.0</code> &nbsp;&mdash;&nbsp;
+# <b>Library:</b> <code style="background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 4px; color: white;">frequencyquantile v1.0.1</code> &nbsp;&mdash;&nbsp;
 # Integrating three methodologies from Li, Li &amp; Tsai (2015, <i>JASA</i>), Adebayo (2026, <i>Applied Economics</i>), and Shi &amp; Sheng (2025, <i>Comm. Stat.</i>)</p>
 # </div>
 

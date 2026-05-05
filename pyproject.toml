@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frequencyquantile"
-version = "1.0.0"
+version = "1.0.1"
 description = "Multi-Frequency Quantile Regression, Quantile Autoregression & Uncertain QAR — a unified Python toolkit for frequency-quantile econometrics."
 readme = "README.md"
 license = {text = "MIT"}

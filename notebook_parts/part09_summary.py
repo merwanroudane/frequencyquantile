@@ -69,7 +69,7 @@ summary_df = pd.DataFrame(summary_rows)
 display(HTML(styled_table(
     summary_df,
     title='Table 15: Summary of Empirical Findings Across All Methodologies',
-    caption='All methods implemented via the frequencyquantile library (v1.0.0). Author: Dr Merwan Roudane.'
+    caption='All methods implemented via the frequencyquantile library (v1.0.1). Author: Dr Merwan Roudane.'
 )))
 
 # %%
